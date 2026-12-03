@@ -13,10 +13,14 @@ export class Game {
         this.score = 0;
         this.gameSpeed = 4;
 
-        // Sterowanie skokiem (komputer)
+        // Sterowanie klawiaturą: spacja = skok, po przegranej = restart
         window.addEventListener('keydown', (event) => {
-            if (event.code === 'Space' && this.isGameOver === false) {
-                this.horse.jump();
+            if (event.code === 'Space') {
+                if (this.isGameOver === false) {
+                    this.horse.jump();
+                } else {
+                    this.restart();
+                }
             }
         });
 
@@ -32,12 +36,7 @@ export class Game {
 
         console.log('Game initialized', this.canvas);
 
-        // Nasłuchiwanie na restart gry PO przegranej
-        window.addEventListener('keydown', (e) => {
-            if (e.code === 'Space' && this.isGameOver === true) {
-                this.restart();
-            }
-        });
+
     }
 
     draw() {
