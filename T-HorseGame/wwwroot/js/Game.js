@@ -12,6 +12,7 @@ export class Game {
         this.isGameOver = false;
         this.score = 0;
         this.gameSpeed = 4;
+        this.lastTime = null;
 
         // Sterowanie klawiaturą: spacja = skok, po przegranej = restart
         window.addEventListener('keydown', (event) => {
@@ -63,7 +64,8 @@ export class Game {
         this.score = 0; //Zerowanie punktów po nowym starcie
         this.gameSpeed = 4;
         this.horse.reset();
-        this.loop();
+        this.lastTime = null;
+        this.animationId = requestAnimationFrame((timestamp) => this.loop(timestamp));
     }
 
     drawGameOver() {
@@ -84,7 +86,16 @@ export class Game {
         this.ctx.fillText('Naciśnij spację, aby spróbować ponownie', this.canvas.width / 2, this.canvas.height / 2 + 30);
     }
 
-    loop() {
+    loop(timestamp) {
+        // Delta time: ile milisekund minęło od poprzedniej klatki
+        let dt;
+        if (this.lastTime === null) {
+            dt = 0;                             // pierwsza klatka: nie ma z czym porównać
+        } else {
+            dt = timestamp - this.lastTime;     // różnica czasu
+        }
+        this.lastTime = timestamp;              // zapamiętaj czas na następną klatkę
+
         // Aktualizacja pozycji konia
         this.horse.update();
 
@@ -132,11 +143,11 @@ export class Game {
         this.draw();
 
         // Wywołanie pętli gry w następnej klatce
-        this.animationId = requestAnimationFrame(() => this.loop());
+        this.animationId = requestAnimationFrame((timestamp) => this.loop(timestamp));
     }
 
     start() {
         console.log('Game started');
-        this.loop();
+        this.animationId = requestAnimationFrame((timestamp) => this.loop(timestamp));
     }
 }
