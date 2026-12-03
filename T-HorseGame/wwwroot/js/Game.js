@@ -24,6 +24,9 @@ export class Game {
         window.addEventListener('touchstart', (event) => {
             if (this.isGameOver === false) {
                 this.horse.jump();
+            } else {
+                this.restart();
+
             }
         });
 
@@ -75,7 +78,7 @@ export class Game {
 
         this.ctx.font = ' 24px "Arial"';
         this.ctx.fillStyle = 'black';
-        this.ctx.fillText('Twój wynik: ' + this.score, this.canvas.width / 2, this.canvas.height / 2 );
+        this.ctx.fillText('Twój wynik: ' + this.score, this.canvas.width / 2, this.canvas.height / 2);
 
         this.ctx.font = '18px "Arial"';
         this.ctx.fillStyle = '#444';
